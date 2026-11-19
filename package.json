@@ -1,0 +1,28 @@
+{
+  "name": "fridgecheck",
+  "version": "2.0.0",
+  "description": "Snap a photo of your fridge, see what you have and what to buy. Pure machine learning: K-Means, Decision Tree and Apriori. No AI APIs.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "train": "node scripts/train.js",
+    "fetch-data": "node scripts/fetch-datasets.js",
+    "setup": "npm install && npm run train",
+    "test": "node --test tests/*.test.js",
+    "fetch-openimages": "node scripts/fetch-openimages.js",
+    "eval": "node scripts/eval.js",
+    "tune": "node scripts/tune.js",
+    "try": "node scripts/try-photo.js",
+    "make-eval": "node scripts/make-eval.js",
+    "report": "node scripts/report.js",
+    "eval-personal": "node scripts/eval-personal.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

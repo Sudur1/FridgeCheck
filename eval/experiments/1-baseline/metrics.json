@@ -1,0 +1,96 @@
+{
+  "trainedAt": "2026-11-16T12:19:26.957Z",
+  "samples": 42287,
+  "realSamples": 16960,
+  "perClassCounts": {
+    "background": 12259,
+    "orange": 1715,
+    "juice": 1620,
+    "cheese": 1578,
+    "apple": 1733,
+    "soda": 1245,
+    "carrot": 1280,
+    "banana": 1242,
+    "cucumber": 1607,
+    "pepper": 1684,
+    "lemon": 1782,
+    "eggs": 1677,
+    "lettuce": 1019,
+    "milk": 1481,
+    "tomato": 1705,
+    "bread": 1549,
+    "broccoli": 1260,
+    "grapes": 1613,
+    "strawberry": 1614,
+    "yogurt": 871,
+    "butter": 313,
+    "water": 222,
+    "meat": 320,
+    "ketchup": 339,
+    "jam": 329,
+    "leftovers": 230
+  },
+  "heldOutAccuracy": 0.7781,
+  "realHeldOutAccuracy": 0.6011,
+  "perClassAccuracy": {
+    "background": 0.776,
+    "orange": 0.7,
+    "juice": 0.682,
+    "cheese": 0.611,
+    "apple": 0.637,
+    "soda": 0.92,
+    "carrot": 0.871,
+    "banana": 0.831,
+    "cucumber": 0.791,
+    "pepper": 0.745,
+    "lemon": 0.716,
+    "eggs": 0.693,
+    "lettuce": 0.789,
+    "milk": 0.784,
+    "tomato": 0.73,
+    "bread": 0.819,
+    "broccoli": 0.817,
+    "grapes": 0.799,
+    "strawberry": 0.848,
+    "yogurt": 0.983,
+    "butter": 1,
+    "water": 1,
+    "meat": 0.969,
+    "ketchup": 1,
+    "jam": 0.985,
+    "leftovers": 1
+  },
+  "model": "random-forest",
+  "trees": 30,
+  "depth": 26,
+  "leaves": 150325,
+  "topFeatures": [
+    {
+      "name": "boxAspect",
+      "importance": 0.0497
+    },
+    {
+      "name": "lbp4",
+      "importance": 0.0209
+    },
+    {
+      "name": "meanA",
+      "importance": 0.0199
+    },
+    {
+      "name": "lbp7",
+      "importance": 0.0194
+    },
+    {
+      "name": "stdA",
+      "importance": 0.0187
+    },
+    {
+      "name": "hue16_4",
+      "importance": 0.0187
+    }
+  ],
+  "baskets": 3905,
+  "realBaskets": 0,
+  "rules": 3160
+}

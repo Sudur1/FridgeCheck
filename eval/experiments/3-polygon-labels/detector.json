@@ -1,0 +1,43 @@
+{
+  "smoothing": 0.05,
+  "minConfidence": 0.25,
+  "sureConfidence": 0.45,
+  "tta": false,
+  "tunedOn": "fridge-valid, fridge interiors (217 photos)",
+  "reportedOn": "fridge-test, fridge interiors (151 photos)",
+  "report": {
+    "listMode": {
+      "precision": 0.632,
+      "recall": 0.478,
+      "f1": 0.544,
+      "boxes": 0.272,
+      "wrongPerPhoto": 0.377,
+      "photos": 151,
+      "tp": 98,
+      "fp": 57,
+      "fn": 107
+    },
+    "allItems": {
+      "precision": 0.37,
+      "recall": 0.429,
+      "f1": 0.397,
+      "boxes": 0.263,
+      "wrongPerPhoto": 1.523,
+      "photos": 151,
+      "tp": 135,
+      "fp": 230,
+      "fn": 180
+    },
+    "sureOnly": {
+      "precision": 0.959,
+      "recall": 0.229,
+      "f1": 0.37,
+      "boxes": 0.132,
+      "wrongPerPhoto": 0.013,
+      "photos": 151,
+      "tp": 47,
+      "fp": 2,
+      "fn": 158
+    }
+  }
+}

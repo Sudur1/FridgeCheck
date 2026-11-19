@@ -1,0 +1,152 @@
+{
+  "_about": "Fridge / grocery image datasets researched for FridgeCheck. Put downloaded data in ./datasets/<folder> and run `npm run train`. The trainer auto-detects YOLO exports (data.yaml) and folder-per-class layouts and maps class names to FridgeCheck items.",
+  "vision": [
+    {
+      "name": "Grocery Store Dataset (Klasson et al., WACV 2019)",
+      "url": "https://github.com/marcusklasson/GroceryStoreDataset",
+      "folder": "GroceryStoreDataset",
+      "images": 5125,
+      "classes": "81 fine classes: fruit, vegetables and carton items (milk, juice, yoghurt, sour cream, oatghurt)",
+      "license": "MIT",
+      "format": "folder-per-class",
+      "fetch": "auto (git clone, ~116 MB)",
+      "why": "Best public source of real milk / juice / yoghurt cartons"
+    },
+    {
+      "name": "Freiburg Groceries Dataset",
+      "url": "https://github.com/PhilJd/freiburg_groceries_dataset",
+      "folder": "freiburg_groceries_dataset",
+      "images": 4947,
+      "classes": "25: MILK, JUICE, WATER, SODA, JAM, HONEY, TOMATO_SAUCE, CHOCOLATE, ...",
+      "license": "research use (see repo)",
+      "format": "folder-per-class",
+      "fetch": "auto (tar download script in repo)"
+    },
+    {
+      "name": "Fruits-360",
+      "url": "https://www.kaggle.com/datasets/moltean/fruits",
+      "folder": "fruits-360",
+      "images": "90,000+",
+      "classes": "Apples, oranges, bananas, tomatoes, lemons, grapes, strawberries, peppers, carrots ...",
+      "license": "CC BY-SA 4.0",
+      "format": "folder-per-class",
+      "fetch": "kaggle CLI: kaggle datasets download -d moltean/fruits"
+    },
+    {
+      "name": "FridgeFoodDetection / aicook (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/objectdetectionlearning-4empo/fridgefooddetection-cxnl3",
+      "folder": "roboflow-fridgefood",
+      "images": "516 (3,050 augmented)",
+      "classes": "30 ingredients inside a real fridge incl. eggs",
+      "license": "MIT",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export (needs free API key)"
+    },
+    {
+      "name": "Fridge objects (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/fooddetection-essdj/fridge-objects",
+      "folder": "roboflow-fridge-objects",
+      "images": 2425,
+      "license": "see page",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export"
+    },
+    {
+      "name": "object-fridge-items (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/fridgeitems/object-fridge-items",
+      "folder": "roboflow-object-fridge-items",
+      "classes": "89",
+      "license": "CC BY 4.0",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export"
+    },
+    {
+      "name": "fridge_mixed (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/fridge-j8zv6/fridge_mixed",
+      "folder": "roboflow-fridge-mixed",
+      "classes": "65 incl. butter, cheese, cottage cheese, dairy",
+      "license": "see page",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export"
+    },
+    {
+      "name": "fridge (school-vgqtg, Roboflow Universe)",
+      "url": "https://universe.roboflow.com/school-vgqtg/fridge-l8zew",
+      "folder": "roboflow-fridge-6class",
+      "classes": "cheese, eggs, milk, onion, spinach, strawberries",
+      "license": "see page",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export"
+    },
+    {
+      "name": "objects inside a fridge (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/shounak-mishra/objects-inside-a-fridge",
+      "folder": "roboflow-objects-inside-fridge",
+      "classes": "15 incl. bottles, drinks, eggs, ketchup, honey",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export"
+    },
+    {
+      "name": "SmartFridge / FridgeVision / fridge-detect / FoodTypes-in-fridge (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/jart-foods-inc/smartfridge-itrpc",
+      "folder": "roboflow-<name>",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export",
+      "also": [
+        "https://universe.roboflow.com/object-detection-mybii/fridgevision",
+        "https://universe.roboflow.com/rei-hatsuda/fridge-detect",
+        "https://universe.roboflow.com/tk-matima-unqyz/foodtypes-individual-in-fridge",
+        "https://universe.roboflow.com/myproject-ko746/fridgedetection",
+        "https://universe.roboflow.com/cs131/fridge-5ep2w"
+      ]
+    },
+    {
+      "name": "Missing Eggs on Tray Dataset (Mendeley Data, 2026)",
+      "url": "https://data.mendeley.com/datasets/dbzz3b4j6d/1",
+      "folder": "egg-tray-mendeley",
+      "classes": "egg / empty slot on trays, phone photos, YOLO labels",
+      "format": "YOLO",
+      "fetch": "manual download from Mendeley",
+      "why": "Egg trays are a known weak spot: adds real tray photos"
+    },
+    {
+      "name": "EggTray / Egg Tray Count / Inspection of egg cartons (Roboflow Universe)",
+      "url": "https://universe.roboflow.com/public-workspace-pw2uu/eggtray",
+      "folder": "roboflow-eggtray",
+      "format": "YOLO (data.yaml)",
+      "fetch": "Roboflow export",
+      "also": [
+        "https://universe.roboflow.com/project-space-12/egg-tray-count",
+        "https://universe.roboflow.com/robotica-2/inspection-of-egg-cartons-with-artificial-vision",
+        "https://universe.roboflow.com/gbm-i9hsy/egg-detection-3i9j7"
+      ]
+    },
+    {
+      "name": "MVTec D2S (Densely Segmented Supermarket)",
+      "url": "https://www.mvtec.com/company/research/datasets/mvtec-d2s",
+      "folder": "mvtec-d2s",
+      "images": 21000,
+      "license": "CC BY-NC-SA 4.0",
+      "format": "COCO (not auto-loaded yet)",
+      "fetch": "manual"
+    }
+  ],
+  "baskets": [
+    {
+      "name": "Groceries dataset (Heeral Dedhia, Kaggle)",
+      "url": "https://www.kaggle.com/datasets/heeraldedhia/groceries-dataset",
+      "folder": "groceries",
+      "rows": 38765,
+      "format": "CSV: Member_number,Date,itemDescription",
+      "fetch": "kaggle datasets download -d heeraldedhia/groceries-dataset"
+    },
+    {
+      "name": "Instacart Online Grocery Shopping 2017",
+      "url": "https://www.kaggle.com/c/instacart-market-basket-analysis",
+      "folder": "instacart",
+      "rows": "3M+ orders",
+      "format": "order_products__prior.csv + products.csv",
+      "fetch": "kaggle competitions download -c instacart-market-basket-analysis"
+    }
+  ]
+}

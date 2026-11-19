@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Lab Activity 6 - Use Case Diagram</title>
+<style>
+  @page { size: Letter; margin: 0.9in 0.9in; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11.5pt; line-height: 1.45; color: #000; }
+  h1 { font-size: 16pt; text-align: center; margin: 0 0 4px; }
+  .sub { text-align: center; margin: 0; }
+  h2 { font-size: 13pt; margin: 22px 0 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 4px; }
+  th, td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #dbe8f5; }
+  .diagram { text-align: center; margin-top: 8px; }
+  .diagram img { width: 100%; }
+  .page { page-break-before: always; }
+  .box { display: inline-block; width: 11px; height: 11px; border: 1px solid #000; margin-right: 8px; vertical-align: -1px; }
+  ul.check { list-style: none; padding-left: 4px; }
+  ul.check li { margin: 5px 0; }
+  .line { border-bottom: 1px solid #000; height: 24px; }
+  .label { margin-top: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Laboratory Activity 6: Use Case Diagram</h1>
+<p class="sub">Software Engineering 1</p>
+<p class="sub"><b>Project:</b> AI-Powered Refrigerator Scanner and Grocery Replenishment List Generator (FridgeCheck)</p>
+<p class="sub"><b>Members:</b> Perez, Andrew A. (Leader) &nbsp;|&nbsp; Aluning, Red Viper P. &nbsp;|&nbsp; Victor, Juan Gabriel D.</p>
+
+<h2>About Our System</h2>
+<p>FridgeCheck is a mobile app where the user takes a picture of the inside of their fridge. The app finds the food items in the picture, checks them against the items the household usually buys, and makes a grocery list of what is missing or running low. The goal is to make grocery planning faster and to stop people from buying things they already have.</p>
+
+<h2>Part 1: Actor Inventory</h2>
+<table>
+  <tr><th style="width:20%">Actor</th><th style="width:38%">Description</th><th>Main Interaction with the System</th></tr>
+  <tr>
+    <td>Household User</td>
+    <td>A member of the household (usually a parent) who does the grocery shopping and uses the app on their phone.</td>
+    <td>Scans the fridge, checks the detected items, sets their usual groceries, and gets the grocery list.</td>
+  </tr>
+  <tr>
+    <td>Admin</td>
+    <td>A member of our team who takes care of the app's data.</td>
+    <td>Updates the list of food items the app can recognize and manages user accounts.</td>
+  </tr>
+</table>
+
+<h2>Part 2: Use Case Inventory</h2>
+<table>
+  <tr><th style="width:20%">Actor</th><th style="width:27%">Use Case</th><th>Purpose</th></tr>
+  <tr><td>Household User, Admin</td><td>Log In</td><td>Lets the user or admin get into their account.</td></tr>
+  <tr><td>Household User</td><td>Scan Refrigerator</td><td>Lets the user take or upload a photo of the inside of the fridge.</td></tr>
+  <tr><td>Household User</td><td>Detect Food Items</td><td>The app finds and names the food items in the photo. This always happens after a scan.</td></tr>
+  <tr><td>Household User</td><td>View Detected Items</td><td>Shows the user the list of items the app found in the fridge.</td></tr>
+  <tr><td>Household User</td><td>Edit Detected Items</td><td>Lets the user fix wrong items or add items the camera missed.</td></tr>
+  <tr><td>Household User</td><td>Set Usual Grocery Items</td><td>Lets the user save the items their family normally keeps in the fridge.</td></tr>
+  <tr><td>Household User</td><td>Generate Grocery List</td><td>Makes a grocery list of items that are missing or running low.</td></tr>
+  <tr><td>Household User</td><td>Edit Grocery List</td><td>Lets the user add, remove, or check off items on the list.</td></tr>
+  <tr><td>Household User</td><td>View Scan History</td><td>Shows the user their past scans and grocery lists.</td></tr>
+  <tr><td>Admin</td><td>Manage Food Item List</td><td>Lets the admin add or update the food items the app can recognize.</td></tr>
+  <tr><td>Admin</td><td>Manage User Accounts</td><td>Lets the admin view, fix, or remove user accounts.</td></tr>
+</table>
+
+<div class="page"></div>
+<h2>Part 3: UML Use Case Diagram</h2>
+<div class="diagram"><img src="use_case_diagram.png" alt="FridgeCheck use case diagram"></div>
+<p><b>Relationships used:</b></p>
+<ul>
+  <li><b>Scan Refrigerator &lt;&lt;include&gt;&gt; Detect Food Items</b> - every time the user scans, the app has to detect the items, so it is always part of scanning.</li>
+  <li><b>Edit Detected Items &lt;&lt;extend&gt;&gt; View Detected Items</b> - the user only edits if the app got something wrong, so it is optional.</li>
+  <li><b>Edit Grocery List &lt;&lt;extend&gt;&gt; Generate Grocery List</b> - the user can change the list if they want to, but they don't have to.</li>
+</ul>
+
+<div class="page"></div>
+<h2>Part 4: Peer Review Checklist</h2>
+<p>Reviewed by (Team): ________________________________</p>
+<ul class="check">
+  <li><span class="box"></span>The system boundary is clearly labeled.</li>
+  <li><span class="box"></span>Actors are outside the system boundary.</li>
+  <li><span class="box"></span>Use cases are inside the system boundary.</li>
+  <li><span class="box"></span>Use case names describe meaningful system services.</li>
+  <li><span class="box"></span>Actors are connected to the appropriate use cases.</li>
+  <li><span class="box"></span>The diagram reflects the approved project scope.</li>
+  <li><span class="box"></span>Major user interactions are represented.</li>
+  <li><span class="box"></span>No obvious missing or contradictory interactions are present.</li>
+  <li><span class="box"></span>The diagram is readable and properly organized.</li>
+</ul>
+<p class="label">Strengths:</p>
+<p>1.</p><div class="line"></div>
+<p>2.</p><div class="line"></div>
+<p class="label">Recommendations for Improvement:</p>
+<p>1.</p><div class="line"></div>
+<p>2.</p><div class="line"></div>
+<p class="label">Possible Missing Use Case or Actor:</p>
+<div class="line"></div>
+<div class="line"></div>
+
+<div class="page"></div>
+<h2>Part 5: Revision Notes</h2>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:42%">Revision</th><th>Reason</th></tr>
+  <tr>
+    <td>1</td>
+    <td>We first had "Take Photo" and "Upload Photo" as two separate use cases. We combined them into "Scan Refrigerator".</td>
+    <td>Both do the same thing for the user, which is giving the app a picture of the fridge. Having two made the diagram look cluttered.</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>We removed "Recipe Suggestions" and "Expiration Tracking" from the diagram.</td>
+    <td>These are not part of our approved scope. Our paper says the app only focuses on finding the items and making the grocery list.</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>We changed "Edit Grocery List" from a normal use case to an &lt;&lt;extend&gt;&gt; of "Generate Grocery List".</td>
+    <td>Editing the list is optional and only happens after a list is made, so extend fits better.</td>
+  </tr>
+</table>
+
+</body>
+</html>

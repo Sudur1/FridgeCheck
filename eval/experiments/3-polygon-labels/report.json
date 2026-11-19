@@ -1,0 +1,160 @@
+{
+  "model": "/Users/juangabrielvictor/Documents/FridgeCheckv2/public/models/tree.json",
+  "createdAt": "2026-11-17T03:53:39.193Z",
+  "settings": {
+    "smoothing": 0.05,
+    "minConfidence": 0.25,
+    "sureConfidence": 0.45,
+    "tta": false
+  },
+  "tuning": {
+    "set": "fridge-valid, fridge interiors",
+    "photos": 217
+  },
+  "test": {
+    "set": "fridge-test, fridge interiors",
+    "photos": 151,
+    "allItems": {
+      "precision": 0.37,
+      "recall": 0.429,
+      "f1": 0.397,
+      "boxes": 0.263,
+      "wrongPerPhoto": 1.523,
+      "photos": 151,
+      "tp": 135,
+      "fp": 230,
+      "fn": 180
+    },
+    "listMode": {
+      "precision": 0.632,
+      "recall": 0.478,
+      "f1": 0.544,
+      "boxes": 0.272,
+      "wrongPerPhoto": 0.377,
+      "photos": 151,
+      "tp": 98,
+      "fp": 57,
+      "fn": 107
+    },
+    "sureOnly": {
+      "precision": 0.959,
+      "recall": 0.229,
+      "f1": 0.37,
+      "boxes": 0.132,
+      "wrongPerPhoto": 0.013,
+      "photos": 151,
+      "tp": 47,
+      "fp": 2,
+      "fn": 158
+    },
+    "perItem": {
+      "strawberry": {
+        "tp": 5,
+        "fp": 8,
+        "fn": 6
+      },
+      "tomato": {
+        "tp": 15,
+        "fp": 2,
+        "fn": 4
+      },
+      "lemon": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 3
+      },
+      "meat": {
+        "tp": 22,
+        "fp": 5,
+        "fn": 2
+      },
+      "lettuce": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 5
+      },
+      "banana": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 4
+      },
+      "cheese": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 13
+      },
+      "milk": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 21
+      },
+      "butter": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 3
+      },
+      "bread": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 8
+      },
+      "apple": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 7
+      },
+      "eggs": {
+        "tp": 10,
+        "fp": 8,
+        "fn": 15
+      },
+      "yogurt": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 6
+      },
+      "carrot": {
+        "tp": 4,
+        "fp": 5,
+        "fn": 3
+      },
+      "orange": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 0
+      },
+      "cucumber": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2
+      },
+      "pepper": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 3
+      },
+      "broccoli": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "grapes": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0
+      },
+      "soda": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2
+      },
+      "jam": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      }
+    }
+  },
+  "closeUps": null,
+  "openImages": null
+}

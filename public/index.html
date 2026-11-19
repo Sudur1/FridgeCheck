@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FridgeCheck</title>
+  <meta name="description" content="Take a photo of your fridge. See what you have, what you're missing, and get a shopping list." />
+  <meta name="theme-color" content="#0f9d7a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" data-goto="list" aria-label="FridgeCheck home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect x="6" y="2" width="20" height="28" rx="5" fill="currentColor"/><rect x="9" y="12" width="14" height="1.8" rx=".9" fill="#fff" opacity=".9"/><rect x="9" y="6" width="2" height="4" rx="1" fill="#fff"/><rect x="9" y="16" width="2" height="6" rx="1" fill="#fff"/></svg>
+      </span>
+      <span>Fridge<b>Check</b></span>
+    </a>
+    <button class="link-btn" data-scroll="how">How it works</button>
+  </header>
+
+  <main id="app">
+    <section class="hero">
+      <h1>What's in your <span class="hl">fridge</span>?</h1>
+      <p class="lead">Snap one photo. We'll tell you what you have, what's missing, and make your shopping list.</p>
+
+      <ol class="stepper" aria-label="Progress">
+        <li data-step="list" class="active"><span class="dot">1</span><span class="lbl">Your list</span></li>
+        <li data-step="photo"><span class="dot">2</span><span class="lbl">Fridge photo</span></li>
+        <li data-step="results"><span class="dot">3</span><span class="lbl">Shopping list</span></li>
+      </ol>
+    </section>
+
+    <!-- STEP 1: shopping list -->
+    <section class="panel" id="step-list" data-panel="list">
+      <div class="card">
+        <div class="card-head">
+          <span class="badge">Step 1</span>
+          <h2>What do you usually need?</h2>
+          <p class="muted">Tap the things your family buys, or type your own.</p>
+        </div>
+
+        <form class="add-form" id="addForm" autocomplete="off">
+          <label class="sr-only" for="addInput">Add an item</label>
+          <input id="addInput" type="text" inputmode="text" placeholder="Type an item, e.g. milk" maxlength="40" />
+          <button class="btn btn-primary" type="submit"><span aria-hidden="true">＋</span> Add</button>
+        </form>
+
+        <div class="quick" id="quickPicks" aria-label="Common items"></div>
+
+        <div class="mylist-head">
+          <h3>My list <span class="count-pill" id="listCount">0</span></h3>
+          <button class="link-btn small" id="clearList" type="button">Clear all</button>
+        </div>
+        <ul class="chips" id="myList" aria-live="polite"></ul>
+        <p class="empty-hint" id="emptyHint">Your list is empty — tap some items above 👆</p>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-big" id="toPhoto" type="button">Next: Take a photo <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: photo -->
+    <section class="panel" id="step-photo" data-panel="photo" hidden>
+      <div class="card">
+        <div class="card-head">
+          <span class="badge">Step 2</span>
+          <h2>Take a photo of your fridge</h2>
+          <p class="muted">Open the door wide and stand back a little.</p>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+          <span class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="56" height="56"><rect x="4" y="12" width="40" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 12l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          </span>
+          <span class="dz-title">Tap to take a photo</span>
+          <span class="dz-sub">or drag a picture here</span>
+        </label>
+
+        <div class="or"><span>or</span></div>
+        <div class="row-btns">
+          <label class="btn btn-soft" for="galleryInput">🖼️ Choose from my photos
+            <input id="galleryInput" type="file" accept="image/*" class="sr-only" />
+          </label>
+          <button class="btn btn-soft" id="sampleBtn" type="button">✨ Try a sample fridge</button>
+        </div>
+
+        <ul class="tips">
+          <li><span>💡</span> Good light helps</li>
+          <li><span>🚪</span> Door wide open</li>
+          <li><span>📏</span> Whole shelf in view</li>
+        </ul>
+
+        <div class="actions split">
+          <button class="btn btn-ghost" data-goto="list" type="button">← Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCANNING -->
+    <section class="panel" id="step-scan" data-panel="scan" hidden>
+      <div class="card scan-card">
+        <div class="scan-frame" id="scanFrame">
+          <img id="scanImg" alt="Your fridge photo" />
+          <div class="scan-line" aria-hidden="true"></div>
+          <div class="scan-grid" aria-hidden="true"></div>
+        </div>
+        <div class="scan-status" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <p class="scan-title" id="scanTitle">Looking at your fridge…</p>
+            <p class="muted small" id="scanSub">This takes a few seconds</p>
+          </div>
+        </div>
+        <div class="progress"><span id="scanBar"></span></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: results -->
+    <section class="panel" id="step-results" data-panel="results" hidden>
+      <div class="results-grid">
+        <div class="card photo-card">
+          <div class="photo-wrap" id="photoWrap">
+            <img id="resultImg" alt="Your fridge with found items marked" />
+            <div class="boxes" id="boxes"></div>
+            <div class="tap-hint" id="tapHint" hidden></div>
+          </div>
+          <div class="photo-foot">
+            <label class="switch"><input type="checkbox" id="toggleBoxes" checked /> <span class="track"></span> Show what we found</label>
+            <span class="muted small" id="statLine"></span>
+          </div>
+          <div class="teach-row">
+            <button class="btn btn-soft" id="recheckBtn" type="button">↻ Check again</button>
+            <span class="muted small" id="teachLine">FridgeCheck learns from your Yes, No and ✕ answers. They stay on this device.</span>
+            <button class="link-btn small" id="forgetBtn" type="button" hidden>Forget what I taught</button>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card result-card have">
+            <h2><span class="ic">✅</span> You have <span class="count-pill" id="haveCount">0</span></h2>
+            <p class="muted small">Something wrong? Tap ✕ to remove it.</p>
+            <ul class="chips" id="haveList"></ul>
+            <form class="add-form mini" id="addHaveForm" autocomplete="off">
+              <label class="sr-only" for="addHaveInput">Add something we missed</label>
+              <input id="addHaveInput" type="text" placeholder="We missed something? Add it" maxlength="40" />
+              <button class="btn btn-soft" type="submit">Add</button>
+            </form>
+          </div>
+
+          <div class="card result-card maybe" id="maybeCard" hidden>
+            <h2><span class="ic">🤔</span> Is this in your fridge? <span class="count-pill ask" id="maybeCount">0</span></h2>
+            <p class="muted small">We're not sure about these. Tap Yes or No. They only go on a list once you answer.</p>
+            <ul class="asks" id="maybeList"></ul>
+          </div>
+
+          <div class="card result-card missing">
+            <h2><span class="ic">🔎</span> You're missing <span class="count-pill warn" id="missCount">0</span></h2>
+            <ul class="chips" id="missList"></ul>
+            <p class="empty-hint" id="missEmpty" hidden>Nothing missing — your fridge is stocked! 🎉</p>
+          </div>
+        </div>
+
+        <div class="card result-card shop">
+          <div class="shop-head">
+            <h2><span class="ic">🛒</span> Your shopping list</h2>
+            <span class="muted small" id="shopProgress"></span>
+          </div>
+          <p class="muted small">Tick things off as you put them in your cart.</p>
+          <ul class="checklist" id="shopList"></ul>
+          <p class="empty-hint" id="shopEmpty" hidden>No shopping needed today!</p>
+
+          <div class="suggest" id="suggestBox" hidden>
+            <h3>💡 Families who buy these also buy</h3>
+            <ul class="suggest-list" id="suggestList"></ul>
+          </div>
+
+          <div class="actions wrap">
+            <button class="btn btn-primary" id="shareBtn" type="button">📤 Send list</button>
+            <button class="btn btn-soft" id="copyBtn" type="button">📋 Copy</button>
+            <button class="btn btn-soft" id="printBtn" type="button">🖨️ Print</button>
+            <button class="btn btn-ghost" id="restartBtn" type="button">↺ New photo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <p class="muted center">No AI chatbots and no cloud. Classic machine-learning algorithms run right here on your phone, and they only look for the things on your list.</p>
+      <div class="how-grid">
+        <article class="how-card">
+          <div class="how-ic">🎨</div>
+          <h3>K-Means</h3>
+          <p>Groups the photo's pixels by colour and position, so each milk carton, apple or egg tray becomes its own region.</p>
+        </article>
+        <article class="how-card">
+          <div class="how-ic">🌳</div>
+          <h3>Decision Trees</h3>
+          <p>A "forest" of 30 decision trees each looks at a region's colour, shape and texture, asks yes/no questions, then they vote on what the item is.</p>
+        </article>
+        <article class="how-card">
+          <div class="how-ic">🧺</div>
+          <h3>Apriori</h3>
+          <p>Learns from thousands of shopping baskets which items go together, then suggests what you might forget.</p>
+        </article>
+      </div>
+      <div class="special">
+        <div><b>🥚 Egg trays</b> — K-Means separates eggs from the tray, then we count every egg-shaped blob of the same size.</div>
+        <div><b>🥛 Milk cartons</b> — a "carton score" checks for tall, boxy, mostly-white shapes with a coloured band or cap.</div>
+      </div>
+      <p class="model-stats muted small" id="modelStats"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Made for busy parents · Your photos never leave your device 🔒</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="work" hidden></canvas>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# FridgeCheck test set built by scripts/make-eval.js from Roboflow test/ splits
+nc: 25
+names: ['milk', 'eggs', 'cheese', 'butter', 'yogurt', 'juice', 'water', 'soda', 'apple', 'orange', 'banana', 'tomato', 'lettuce', 'carrot', 'broccoli', 'cucumber', 'pepper', 'lemon', 'grapes', 'strawberry', 'meat', 'bread', 'ketchup', 'jam', 'leftovers']

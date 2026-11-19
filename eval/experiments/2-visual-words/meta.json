@@ -1,0 +1,1 @@
+{"title":"+ fridge photos, visual words, hard negatives","description":"adds Roboflow fridge photos (box labels only), K-Means bag of visual words (+192 features), hard-negative mining, photo-level split"}

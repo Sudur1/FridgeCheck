@@ -1,0 +1,237 @@
+{
+  "createdAt": "2026-11-17T05:25:14.177Z",
+  "settings": {
+    "smoothing": 0.05,
+    "minConfidence": 0.2,
+    "listRescue": 0.1,
+    "sureConfidence": 0.45,
+    "tta": false,
+    "tunedOn": "fridge-valid, fridge interiors (217 photos)",
+    "reportedOn": "fridge-test, fridge interiors (151 photos)",
+    "report": {
+      "listMode": {
+        "precision": 0.529,
+        "recall": 0.576,
+        "f1": 0.551,
+        "boxes": 0.317,
+        "wrongPerPhoto": 0.695,
+        "photos": 151,
+        "tp": 118,
+        "fp": 105,
+        "fn": 87
+      },
+      "allItems": {
+        "precision": 0.294,
+        "recall": 0.508,
+        "f1": 0.372,
+        "boxes": 0.276,
+        "wrongPerPhoto": 2.55,
+        "photos": 151,
+        "tp": 160,
+        "fp": 385,
+        "fn": 155
+      },
+      "sureOnly": {
+        "precision": 0.958,
+        "recall": 0.224,
+        "f1": 0.364,
+        "boxes": 0.129,
+        "wrongPerPhoto": 0.013,
+        "photos": 151,
+        "tp": 46,
+        "fp": 2,
+        "fn": 159
+      },
+      "questions": {
+        "sureTp": 49,
+        "sureFp": 1,
+        "qTp": 118,
+        "qFp": 161,
+        "truthN": 205,
+        "surePrecision": 0.98,
+        "foundShare": 0.815,
+        "questionsPerPhoto": 1.848,
+        "questionsRightShare": 0.423
+      }
+    }
+  },
+  "families": {
+    "aicook": {
+      "scoredPhotos": 40,
+      "before": {
+        "photos": 40,
+        "precision": 0.973,
+        "recall": 0.424,
+        "f1": 0.591,
+        "wrongPerPhoto": 0.05,
+        "sureFoundShare": 0.221,
+        "surePrecision": 1,
+        "questionsPerPhoto": 0.93
+      },
+      "after": {
+        "1": {
+          "answers": 4,
+          "photos": 40,
+          "precision": 0.943,
+          "recall": 0.477,
+          "f1": 0.633,
+          "wrongPerPhoto": 0.13,
+          "sureFoundShare": 0.291,
+          "surePrecision": 0.943,
+          "questionsPerPhoto": 0.85
+        },
+        "3": {
+          "answers": 12,
+          "photos": 40,
+          "precision": 0.929,
+          "recall": 0.459,
+          "f1": 0.615,
+          "wrongPerPhoto": 0.15,
+          "sureFoundShare": 0.262,
+          "surePrecision": 0.9,
+          "questionsPerPhoto": 0.88
+        },
+        "5": {
+          "answers": 21,
+          "photos": 40,
+          "precision": 0.917,
+          "recall": 0.512,
+          "f1": 0.657,
+          "wrongPerPhoto": 0.2,
+          "sureFoundShare": 0.343,
+          "surePrecision": 0.894,
+          "questionsPerPhoto": 0.75
+        },
+        "10": {
+          "answers": 48,
+          "photos": 40,
+          "precision": 0.938,
+          "recall": 0.523,
+          "f1": 0.672,
+          "wrongPerPhoto": 0.15,
+          "sureFoundShare": 0.424,
+          "surePrecision": 0.936,
+          "questionsPerPhoto": 0.45
+        }
+      }
+    },
+    "fridge-objects": {
+      "scoredPhotos": 40,
+      "before": {
+        "photos": 40,
+        "precision": 0.548,
+        "recall": 0.767,
+        "f1": 0.639,
+        "wrongPerPhoto": 0.47,
+        "sureFoundShare": 0.133,
+        "surePrecision": 0.8,
+        "questionsPerPhoto": 0.93
+      },
+      "after": {
+        "1": {
+          "answers": 0,
+          "photos": 40,
+          "precision": 0.548,
+          "recall": 0.767,
+          "f1": 0.639,
+          "wrongPerPhoto": 0.47,
+          "sureFoundShare": 0.133,
+          "surePrecision": 0.8,
+          "questionsPerPhoto": 0.93
+        },
+        "3": {
+          "answers": 4,
+          "photos": 40,
+          "precision": 0.548,
+          "recall": 0.767,
+          "f1": 0.639,
+          "wrongPerPhoto": 0.47,
+          "sureFoundShare": 0.133,
+          "surePrecision": 0.8,
+          "questionsPerPhoto": 0.93
+        },
+        "5": {
+          "answers": 6,
+          "photos": 40,
+          "precision": 0.548,
+          "recall": 0.767,
+          "f1": 0.639,
+          "wrongPerPhoto": 0.47,
+          "sureFoundShare": 0.133,
+          "surePrecision": 0.8,
+          "questionsPerPhoto": 0.93
+        },
+        "10": {
+          "answers": 26,
+          "photos": 40,
+          "precision": 0.548,
+          "recall": 0.767,
+          "f1": 0.639,
+          "wrongPerPhoto": 0.47,
+          "sureFoundShare": 0.133,
+          "surePrecision": 0.8,
+          "questionsPerPhoto": 0.93
+        }
+      }
+    },
+    "smartecofridge": {
+      "scoredPhotos": 40,
+      "before": {
+        "photos": 40,
+        "precision": 0.313,
+        "recall": 0.667,
+        "f1": 0.426,
+        "wrongPerPhoto": 1.1,
+        "sureFoundShare": 0.133,
+        "surePrecision": 1,
+        "questionsPerPhoto": 1.5
+      },
+      "after": {
+        "1": {
+          "answers": 0,
+          "photos": 40,
+          "precision": 0.313,
+          "recall": 0.667,
+          "f1": 0.426,
+          "wrongPerPhoto": 1.1,
+          "sureFoundShare": 0.133,
+          "surePrecision": 1,
+          "questionsPerPhoto": 1.5
+        },
+        "3": {
+          "answers": 1,
+          "photos": 40,
+          "precision": 0.313,
+          "recall": 0.667,
+          "f1": 0.426,
+          "wrongPerPhoto": 1.1,
+          "sureFoundShare": 0.133,
+          "surePrecision": 1,
+          "questionsPerPhoto": 1.5
+        },
+        "5": {
+          "answers": 4,
+          "photos": 40,
+          "precision": 0.313,
+          "recall": 0.667,
+          "f1": 0.426,
+          "wrongPerPhoto": 1.1,
+          "sureFoundShare": 0.133,
+          "surePrecision": 1,
+          "questionsPerPhoto": 1.5
+        },
+        "10": {
+          "answers": 17,
+          "photos": 40,
+          "precision": 0.313,
+          "recall": 0.667,
+          "f1": 0.426,
+          "wrongPerPhoto": 1.1,
+          "sureFoundShare": 0.133,
+          "surePrecision": 1,
+          "questionsPerPhoto": 1.5
+        }
+      }
+    }
+  }
+}
